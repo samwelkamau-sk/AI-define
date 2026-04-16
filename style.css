@@ -43,7 +43,6 @@ body {
     transform-style: preserve-3d;
     transition: transform 1s;
 }
-
 .book-cover {
     position: absolute;
     width: 100px;
@@ -51,18 +50,6 @@ body {
     background: var(--book-color);
     border: 2px solid #1a252f;
     transition: transform 0.8s;
-}
-
-.book-cover.left {
-    left: 0;
-    transform-origin: right;
-    border-radius: 5px 0 0 5px;
-}
-
-.book-cover.right {
-    right: 0;
-    transform-origin: left;
-    border-radius: 0 5px 5px 0;
 }
 
 .book-page {
