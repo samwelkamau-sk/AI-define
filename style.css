@@ -1,0 +1,239 @@
+:root {
+    --bg-color: #f3f3f3;
+    --text-sub: #888888;
+    --book-color: #2c3e50;
+    --page-color: #fff9e6;
+    --danger: #e74c3c;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #dcdcdc;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.book-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.book {
+    width: 200px;
+    height: 260px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s;
+}
+
+.book-cover {
+    position: absolute;
+    width: 100px;
+    height: 100%;
+    background: var(--book-color);
+    border: 2px solid #1a252f;
+    transition: transform 0.8s;
+}
+
+.book-cover.left {
+    left: 0;
+    transform-origin: right;
+    border-radius: 5px 0 0 5px;
+}
+
+.book-cover.right {
+    right: 0;
+    transform-origin: left;
+    border-radius: 0 5px 5px 0;
+}
+
+.book-page {
+    position: absolute;
+    width: 180px;
+    height: 240px;
+    background: var(--page-color);
+    left: 10px;
+    top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: -1;
+    text-align: center;
+    padding: 10px;
+    font-family: 'Georgia', serif;
+    font-size: 0.9rem;
+}
+
+header {
+     display: flex;
+      justify-content: space-between;
+       padding: 20px; 
+       align-items: center; 
+    }
+header h1 { 
+    font-size: 1.2rem;
+     margin: 0; 
+    }
+
+.search-bar {
+    background: white;
+    margin: 0 20px;
+    padding: 12px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.search-bar input {
+     border: none;
+      outline: none;
+       margin-left: 10px;
+        width: 100%; 
+    }
+
+.word-header { 
+    padding: 20px;
+ }
+.word-title h2 {
+     margin: 0; 
+     font-size: 1.8rem; 
+     text-transform: capitalize; 
+    }
+
+.tab-container { 
+    display: flex; 
+    padding: 0 20px;
+     align-items: center;
+      gap: 10px; 
+    }
+.tab {
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+}
+.tab.active { 
+    background: black; 
+    color: white; 
+}
+
+.bookmark-icon {
+     margin-left: auto; 
+     font-size: 1.4rem;
+      cursor: pointer; 
+      color: #ccc; 
+      transition: transform 0.2s;
+     }
+.bookmark-icon.saved { 
+    color: #f1c40f;
+     transform: scale(1.2); 
+    }
+
+.content-card {
+    background: white;
+    margin: 20px;
+    padding: 30px;
+    border-radius: 25px;
+    min-height: 250px;
+    position: relative;
+    overflow-y: auto;
+}
+
+#contentBody { 
+    min-height: 150px; 
+}
+
+.fade-in-text { 
+    animation: fadeIn 0.3s ease-in; 
+}
+
+
+.play-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: black;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bottom-nav {
+    margin-top: auto;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 0;
+    border-radius: 25px 25px 0 0;
+}
+
+.nav-item {
+    text-align: center;
+    color: var(--text-sub);
+    font-size: 0.75rem;
+    cursor: pointer;
+    }
+.nav-item.active {
+     color: black;
+     }
+.nav-item i { 
+    display: block;
+    font-size: 1.2rem;
+    margin-bottom: 3px;
+ }
+
+.hidden { 
+    display: none !important;
+ }
+
+.saved-item {
+     padding: 15px 0; 
+     border-bottom: 1px solid #eee; 
+     display: flex; 
+     justify-content: space-between; 
+     align-items: center; 
+    }
+.saved-item h4 { 
+    margin: 0; 
+    font-size: 1.1rem;
+   }
+.delete-btn {
+     color: #ccc; 
+     cursor: pointer; 
+     padding: 5px; 
+     transition: color 0.2s;
+    }
+.delete-btn:hover {
+    color: var(--danger); 
+}
+
+.quote-card { 
+    margin: 100px 20px; 
+    text-align: center; 
+    color: #666; 
+    font-style: italic;
+ }

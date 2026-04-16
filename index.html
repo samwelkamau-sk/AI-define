@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AiDefine</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <div id="bookOverlay" class="book-overlay hidden">
+            <div class="book">
+                <div class="book-page">
+                    <p id="writingWord"></p>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <i class="fa-solid fa-bars"></i>
+            <h1>AiDefine</h1>
+            <i class="fa-regular fa-bell"></i>
+        </header>
+
+        <div class="search-section">
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="wordInput" placeholder="Search words">
+            </div>
+        </div>
+
+        <main id="mainContent">
+            <div id="initialState">
+                <div class="quote-card">
+                    <p id="quoteText">"The limits of my language mean the limits of my world."</p>
+                    <small id="quoteAuthor">- Ludwig Wittgenstein</small>
+                </div>
+            </div>
+
+            <div id="resultWrapper" class="hidden">
+                <div class="word-header">
+                    <div class="word-title">
+                        <h2 id="displayWord">Word</h2>
+                        <span id="partOfSpeech"></span>
+                    </div>
+                    <p id="phonetic"></p>
+                </div>
+
+                <div class="tab-container">
+                    <button id="defTab" class="tab active">Definition</button>
+                    <button id="exTab" class="tab">Example</button>
+                    <i class="fa-solid fa-bookmark bookmark-icon" id="saveBtn"></i>
+                </div>
+
+                <div class="content-card">
+                    <div id="contentBody">
+                        <p id="meaningText"></p>
+                    </div>
+                    <div class="play-btn" id="audioBtn">
+                        <i class="fa-solid fa-play"></i>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" id="homeBtn"><i class="fa-solid fa-house"></i><span>Home</span></div>
+            <div class="nav-item" id="myWordsBtn"><i class="fa-solid fa-book-open"></i><span>My Words</span></div>
+            <div class="nav-item"><i class="fa-regular fa-user"></i><span>Profile</span></div>
+            <div class="nav-item"><i class="fa-solid fa-grip-dots"></i><span>More</span></div>
+        </nav>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
