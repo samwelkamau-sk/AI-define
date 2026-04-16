@@ -137,3 +137,7 @@ document.getElementById('myWordsBtn').addEventListener('click', () => {
 
 document.getElementById('homeBtn').addEventListener('click', () => location.reload());
 //Sampling the audio pronunciation when clicking the phonetic text //
+document.getElementById('audioBtn').addEventListener('click', () => {
+    const audioSrc = currentWordData.phonetics.find(p => p.audio)?.audio;
+    if (audioSrc) new Audio(audioSrc).play();
+});
