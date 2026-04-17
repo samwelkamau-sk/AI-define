@@ -19,12 +19,12 @@ wordInput.addEventListener('keypress', (e) => {
 async function fetchDefinition(word) {
     try {
         const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`);
-        if (!res.ok) throw new Error("Word not found");
+        if (!res.ok) throw new Error();
         const data = await res.json();
         currentWordData = data[0];
         displayResult();
-    } catch (error) {
-        alert(error.message);
+    } catch {
+        alert("Word not found!");
     }
 }
 
@@ -56,15 +56,6 @@ function showExample() {
     triggerFade(content, true);
 }
 
-function showsynonyms() {
-    synTab.classList.add('active');
-    defTab.classList.remove('active');
-    exTab.classList.remove('active');
-    const synonyms = currentWordData.meanings[0].definitions[0].synonyms;
-    const content = synonyms && synonyms.length > 0 ? `<strong>Synonyms:</strong> ${synonyms.join(', ')}` : `<span style="color: #ccc;">No synonyms available.</span>`;
-    triggerFade(content, true);
-}
-
 function triggerFade(content, isHTML = false) {
     meaningText.classList.remove('fade-in-text');
     void meaningText.offsetWidth;
@@ -75,7 +66,6 @@ function triggerFade(content, isHTML = false) {
 
 defTab.addEventListener('click', showDefinition);
 exTab.addEventListener('click', showExample);
-synTab.addEventListener('click', showsynonyms);
 
 function updateBookmarkIcon() {
     const isSaved = savedWords.some(w => w.word.toLowerCase() === currentWordData.word.toLowerCase());
@@ -88,16 +78,26 @@ saveBtn.addEventListener('click', () => {
 
     writingWord.innerText = isRemoving ? `Removing...\n"${currentWordData.word.toUpperCase()}"` : `Saving...\n"${currentWordData.word.toUpperCase()}"`;
     
-    if (isRemoving) {
-        savedWords.splice(wordIndex, 1);
-    } else {
-        savedWords.push(currentWordData);
-    }
-    
-    localStorage.setItem('myWords', JSON.stringify(savedWords));
-    updateBookmarkIcon();
-    bookOverlay.classList.add('active');
-    setTimeout(() => bookOverlay.classList.remove('active'), 2000);
+    bookOverlay.classList.remove('hidden');
+    setTimeout(() => book.classList.add('open'), 100);
+
+    setTimeout(() => {
+        book.classList.remove('open');
+        if (isRemoving) {
+            savedWords.splice(wordIndex, 1);
+        } else {
+            savedWords.push({
+                word: currentWordData.word,
+                definition: currentWordData.meanings[0].definitions[0].definition
+            });
+        }
+        localStorage.setItem('myWords', JSON.stringify(savedWords));
+        updateBookmarkIcon();
+    }, 1800);
+
+    setTimeout(() => {
+        bookOverlay.classList.add('hidden');
+    }, 2500);
 });
 
 function renderLibrary() {
@@ -113,7 +113,7 @@ function renderLibrary() {
             <div class="saved-item">
                 <div>
                     <h4>${w.word}</h4>
-                    <small style="color:#777">${w.definition.substring(0, )}...</small>
+                    <small style="color:#777">${w.definition.substring(0, 40)}...</small>
                 </div>
                 <i class="fa-solid fa-trash-can delete-btn" onclick="deleteFromLibrary(${index})"></i>
             </div>
@@ -136,7 +136,7 @@ document.getElementById('myWordsBtn').addEventListener('click', () => {
 });
 
 document.getElementById('homeBtn').addEventListener('click', () => location.reload());
-//Sampling the audio pronunciation when clicking the phonetic text //
+
 document.getElementById('audioBtn').addEventListener('click', () => {
     const audioSrc = currentWordData.phonetics.find(p => p.audio)?.audio;
     if (audioSrc) new Audio(audioSrc).play();
