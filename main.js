@@ -56,6 +56,15 @@ function showExample() {
     triggerFade(content, true);
 }
 
+function showsynonyms() {
+    synTab.classList.add('active');
+    defTab.classList.remove('active');
+    exTab.classList.remove('active');
+    const synonyms = currentWordData.meanings[0].definitions[0].synonyms;
+    const content = synonyms && synonyms.length > 0 ? `<strong>Synonyms:</strong> ${synonyms.join(', ')}` : `<span style="color: #ccc;">No synonyms available.</span>`;
+    triggerFade(content, true);
+}
+
 function triggerFade(content, isHTML = false) {
     meaningText.classList.remove('fade-in-text');
     void meaningText.offsetWidth;
@@ -66,6 +75,7 @@ function triggerFade(content, isHTML = false) {
 
 defTab.addEventListener('click', showDefinition);
 exTab.addEventListener('click', showExample);
+synTab.addEventListener('click', showsynonyms);
 
 function updateBookmarkIcon() {
     const isSaved = savedWords.some(w => w.word.toLowerCase() === currentWordData.word.toLowerCase());
@@ -78,26 +88,16 @@ saveBtn.addEventListener('click', () => {
 
     writingWord.innerText = isRemoving ? `Removing...\n"${currentWordData.word.toUpperCase()}"` : `Saving...\n"${currentWordData.word.toUpperCase()}"`;
     
-    bookOverlay.classList.remove('hidden');
-    setTimeout(() => book.classList.add('open'), 100);
-
-    setTimeout(() => {
-        book.classList.remove('open');
-        if (isRemoving) {
-            savedWords.splice(wordIndex, 1);
-        } else {
-            savedWords.push({
-                word: currentWordData.word,
-                definition: currentWordData.meanings[0].definitions[0].definition
-            });
-        }
-        localStorage.setItem('myWords', JSON.stringify(savedWords));
-        updateBookmarkIcon();
-    }, 1800);
-
-    setTimeout(() => {
-        bookOverlay.classList.add('hidden');
-    }, 2500);
+    if (isRemoving) {
+        savedWords.splice(wordIndex, 1);
+    } else {
+        savedWords.push(currentWordData);
+    }
+    
+    localStorage.setItem('myWords', JSON.stringify(savedWords));
+    updateBookmarkIcon();
+    bookOverlay.classList.add('active');
+    setTimeout(() => bookOverlay.classList.remove('active'), 2000);
 });
 
 function renderLibrary() {
@@ -113,7 +113,7 @@ function renderLibrary() {
             <div class="saved-item">
                 <div>
                     <h4>${w.word}</h4>
-                    <small style="color:#777">${w.definition.substring(0, 40)}...</small>
+                    <small style="color:#777">${w.definition.substring(0, )}...</small>
                 </div>
                 <i class="fa-solid fa-trash-can delete-btn" onclick="deleteFromLibrary(${index})"></i>
             </div>
