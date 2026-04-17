@@ -8,6 +8,8 @@ const book = document.querySelector('.book');
 const writingWord = document.getElementById('writingWord');
 const defTab = document.getElementById('defTab');
 const exTab = document.getElementById('exTab');
+const synTab = document.getElementById('synTab');
+const errorMessage = document.getElementById('errorMessage');
 
 let currentWordData = null;
 let savedWords = JSON.parse(localStorage.getItem('myWords')) || [];
@@ -17,17 +19,23 @@ wordInput.addEventListener('keypress', (e) => {
 });
 
 async function fetchDefinition(word) {
+    errorMessage.innerText = "";
+
     try {
         const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${word}`);
-        if (!res.ok) throw new Error();
+        
+        if (!res.ok) {
+            errorMessage.innerText = "Word not found. Please check the spelling and try again.";
+            return; 
+        }
+
         const data = await res.json();
         currentWordData = data[0];
         displayResult();
-    } catch {
-        alert("Word not found!");
+    } catch (err) {
+        errorMessage.innerText = "Something went wrong. Check your connection.";
     }
 }
-
 function displayResult() {
     initialState.classList.add('hidden');
     resultWrapper.classList.remove('hidden');
@@ -56,6 +64,15 @@ function showExample() {
     triggerFade(content, true);
 }
 
+
+function showSynonyms(){
+    synTab.classList.add('active');
+    exTab.classList.remove('active');
+    defTab.classList.remove('active');
+    const synonyms = currentWordData.meanings[0].definitions[0].synonyms;
+    const content = (synonyms && synonyms.length > 0) ? `<span style="color: #888;">${synonyms.join(', ')}</span>` : `<span style="color: #ccc;">No synonyms available.</span>`;
+    triggerFade(content, true);
+}
 function triggerFade(content, isHTML = false) {
     meaningText.classList.remove('fade-in-text');
     void meaningText.offsetWidth;
@@ -66,6 +83,7 @@ function triggerFade(content, isHTML = false) {
 
 defTab.addEventListener('click', showDefinition);
 exTab.addEventListener('click', showExample);
+synTab.addEventListener('click',showSynonyms);
 
 function updateBookmarkIcon() {
     const isSaved = savedWords.some(w => w.word.toLowerCase() === currentWordData.word.toLowerCase());
